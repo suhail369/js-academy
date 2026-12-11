@@ -1,0 +1,16 @@
+# Live sync data (students' personal progress) — never commit
+server/data/
+*.backup.json
+js-academy-backup*.json
+
+# Local Claude Code settings
+.claude/settings.local.json
+*.original.md
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+node_modules/
