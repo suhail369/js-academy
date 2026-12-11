@@ -70,6 +70,9 @@ node tools/validate.js level:4        # one level (lessons + project + guide)
 node tools/validate.js --list-missing # which content files don't exist yet
 node tools/validate.js --no-warn      # errors only
 
+# Build for Netlify Drop
+node tools/build.js                   # → dist/ and dist.zip
+
 # Syntax-check app code
 for f in js/**/*.js js/*.js server/server.js; do node --check "$f"; done
 ```
@@ -408,7 +411,9 @@ The final session (capstone plus show-and-tell) runs about 90 minutes.
   `/firestore.rules`. Basic security headers; `*.js` is `must-revalidate` so redeploys show at once.
 - **No Content-Security-Policy on purpose:** sandbox iframes use `srcdoc` with inline scripts and
   inherit the parent's CSP, so a strict CSP would break the playground.
-- Deploy: drag the folder onto app.netlify.com/drop, or connect the GitHub repo (no build command).
+- **Build:** `node tools/build.js` → `dist/` + `dist.zip` (copies index.html, 404.html, README.md,
+  netlify.toml, css/, js/, content/; checks every script in index.html exists). Both git-ignored.
+- Deploy: drag `dist/` onto app.netlify.com/drop, or connect the GitHub repo (no build command).
   After the first deploy, add `<site>.netlify.app` to Firebase → Authentication → Authorized domains.
 
 ## 9. Testing procedure (what "done" means)

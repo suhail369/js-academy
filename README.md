@@ -163,7 +163,15 @@ Cloud sync needs the site opened from a web address (Netlify or `localhost`), no
 double-clicking `index.html`.
 
 ### Publish on Netlify
-1. Go to **app.netlify.com/drop** and drag this whole folder onto the page
+Build a clean copy first (leaves out developer files):
+
+```bash
+node tools/build.js
+```
+
+This makes `dist/` and `dist.zip` (both ignored by git).
+
+1. Go to **app.netlify.com/drop** and drag the **`dist`** folder (or `dist.zip`) onto the page
    (or: *Add new site → Import from Git*, pick the repo, leave the build command empty,
    publish directory `.`).
 2. Note the address Netlify gives you, e.g. `my-academy.netlify.app`.
